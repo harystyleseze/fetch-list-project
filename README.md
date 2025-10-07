@@ -12,6 +12,7 @@ A simple React application built with Vite that fetches data from a public API a
   - [Prerequisites](#prerequisites)
   - [Installation](#installation)
   - [Running the App](#running-the-app)
+- [Docker](#docker)
 - [Project Structure](#project-structure)
 - [How It Works](#how-it-works)
 - [Reusable Components](#reusable-components)
@@ -69,6 +70,38 @@ Start the Vite development server:
 npm run dev
 ```
 Open your browser to `http://localhost:5173` (or the URL Vite provides) to view the app.
+
+---
+
+## Docker
+
+This project can be run in Docker containers for both development and production.
+
+### Using Docker Compose
+
+**For production:**
+```bash
+docker-compose up app
+```
+Access the application at http://localhost:8080
+
+**For development with hot-reload:**
+```bash
+docker-compose up dev
+```
+Access the development server at http://localhost:5173
+
+### Using Docker directly
+
+```bash
+# Build the image
+docker build -t fetch-list-project .
+
+# Run the container
+docker run -p 8080:80 fetch-list-project
+```
+
+For more details, see [DOCKER.md](DOCKER.md).
 
 ---
 
@@ -155,6 +188,7 @@ You can extend this to handle more cases, such as retrying on failure or showing
 - Fetch API for HTTP requests
 - JavaScript
 - Semantic HTML for accessibility
+- Docker & Docker Compose for containerization
 
 ---
 
